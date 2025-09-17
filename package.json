@@ -1,0 +1,24 @@
+{
+  "devDependencies": {
+    "typescript": "^5.9.2"
+  },
+  "name": "progetto-todolist-ts",
+  "version": "1.0.0",
+  "description": "Applicazione **To-Do List** sviluppata in vanilla JavaScript con **Bootstrap 5** e **Bootstrap Icons**.  \r Permette di gestire attività con titolo e date, segnarle come completate, ordinarle, filtrare e cancellarle con interfaccia semplice e animazioni leggere.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/FrancescoTria/Esercitazione_To_Do_List.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/FrancescoTria/Esercitazione_To_Do_List/issues"
+  },
+  "homepage": "https://github.com/FrancescoTria/Esercitazione_To_Do_List#readme"
+}

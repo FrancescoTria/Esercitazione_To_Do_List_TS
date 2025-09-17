@@ -1,0 +1,209 @@
+/* ===========================
+   To-Do • UI Styles (Bootstrap 5)
+   Update: background full-screen + toolbar responsive (wrap su finestra stretta)
+   =========================== */
+
+/* ---------- Sfondo full-screen che non si tronca ---------- */
+html {
+    background-color: #f7fbff;
+}
+
+body {
+    position: relative;
+    min-height: 100dvh;
+    overflow-x: hidden;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+        radial-gradient(1200px 520px at 10% -10%, rgba(13, 110, 253, .08), transparent 70%),
+        radial-gradient(1000px 520px at 110% 0%, rgba(32, 201, 151, .07), transparent 70%),
+        linear-gradient(180deg, #f7fbff 0%, #f7fbff 100%);
+    background-repeat: no-repeat;
+}
+
+/* ---------- Card ---------- */
+.card-polish {
+    width: 100%;
+    max-width: 1140px;
+    /* come richiesto da te */
+    margin: 0 auto;
+}
+
+.card-polish .card-body {
+    padding-bottom: .75rem;
+}
+
+.card-polish .card-footer {
+    border-top: 0;
+}
+
+/* ---------- Toolbar (desktop): una riga, spazio distribuito, no overflow ---------- */
+.toolbar {
+    display: flex;
+    flex-wrap: nowrap;
+    /* desktop: resta su una riga */
+    align-items: center;
+    justify-content: space-between;
+    /* spalma il vuoto tra i controlli */
+    gap: .5rem;
+    white-space: nowrap;
+    /* niente ritorni dentro le etichette */
+    min-width: 0;
+    /* consente ai figli di rimpicciolirsi */
+}
+
+.toolbar>* {
+    flex: 0 1 auto;
+    /* possono restringersi quando serve */
+    min-width: 0;
+}
+
+/* Bottoni toolbar leggermente compatti per guadagnare spazio */
+.toolbar .btn {
+    --bs-btn-padding-x: .6rem;
+}
+
+/* ---------- Searchbar: corta, flessibile, non sfonda (desktop) ---------- */
+#searchInput {
+    box-sizing: border-box;
+    width: auto !important;
+    flex: 1 1 clamp(140px, 18vw, 210px) !important;
+    min-width: 140px !important;
+    max-width: 210px !important;
+}
+
+/* ---------- Toolbar responsive: sotto lg si permette il wrap ---------- */
+/* Non cambia nulla nel layout base; si attiva solo con finestra stretta */
+@media (max-width: 992px) {
+    .toolbar {
+        flex-wrap: wrap;
+        /* ora può andare a capo */
+        justify-content: flex-start;
+        /* no “buco” a destra sulle righe */
+        row-gap: .5rem;
+        /* spazi verticali gradevoli */
+    }
+
+    .toolbar .btn {
+        --bs-btn-padding-x: .55rem;
+    }
+
+    #searchInput {
+        /* leggermente più contenuta quando lo spazio è poco */
+        flex-basis: clamp(130px, 40vw, 190px) !important;
+        max-width: 190px !important;
+    }
+}
+
+/* ---------- Lista task ---------- */
+#taskList {
+    border-radius: .75rem !important;
+}
+
+#taskList .list-group-item {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    min-height: 56px;
+    transition: background-color .15s ease, transform .08s ease;
+    animation: fadeSlideIn .2s ease both;
+}
+
+#taskList .list-group-item:hover {
+    background-color: rgba(0, 0, 0, .02);
+    transform: translateY(-1px);
+}
+
+/* Testo task */
+.task-text {
+    flex: 1;
+    font-size: 1.02rem;
+    min-width: 0;
+}
+
+.task-text.completed {
+    text-decoration: line-through !important;
+    color: #6c757d;
+}
+
+/* Meta date */
+.task-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .35rem;
+}
+
+.task-meta .badge {
+    font-weight: 500;
+}
+
+/* Bottoni item compatti */
+.delete-btn.btn {
+    --bs-btn-padding-y: .3rem;
+    --bs-btn-padding-x: .45rem;
+    --bs-btn-border-radius: 50rem;
+}
+
+.complete-btn.btn {
+    --bs-btn-padding-y: .3rem;
+    --bs-btn-padding-x: .5rem;
+    --bs-btn-border-radius: 50rem;
+}
+
+.delete-btn i,
+.btn i {
+    vertical-align: -2px;
+}
+
+/* Stato completato: accento verde + barra sinistra */
+.completed-item {
+    background: rgba(25, 135, 84, .06);
+    box-shadow: inset 3px 0 0 #198754;
+}
+
+.badge-done {
+    background: rgba(25, 135, 84, .12) !important;
+    color: #198754 !important;
+    border-color: rgba(25, 135, 84, .35) !important;
+}
+
+/* Empty state */
+.empty-state {
+    opacity: .9;
+}
+
+/* ---------- Animazioni ---------- */
+@keyframes fadeSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.removing {
+    pointer-events: none;
+    animation: itemFadeOut .35s ease forwards;
+}
+
+@keyframes itemFadeOut {
+    from {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    to {
+        opacity: 0;
+        transform: translateY(-6px);
+    }
+}
